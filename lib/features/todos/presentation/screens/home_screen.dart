@@ -59,6 +59,32 @@ class HomeScreen extends ConsumerWidget {
                           overflow: TextOverflow.ellipsis,
                         )
                       : null,
+                  trailing: IconButton(
+                    icon: const Icon(Icons.delete_outline),
+                    tooltip: 'Delete',
+                    onPressed: () {
+                      final removed = ref
+                          .read(todosProvider.notifier)
+                          .deleteTodo(item.id);
+                      if (removed == null) return;
+
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          SnackBar(
+                            content: Text('Deleted "${removed.title}"'),
+                            action: SnackBarAction(
+                              label: 'Undo',
+                              onPressed: () {
+                                ref
+                                    .read(todosProvider.notifier)
+                                    .restoreTodo(removed);
+                              },
+                            ),
+                          ),
+                        );
+                    },
+                  ),
                   onTap: () => context.push('/todos/${item.id}'),
                 );
               },

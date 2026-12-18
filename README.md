@@ -1,17 +1,17 @@
-# todo_app
+# Flutter To-Do List App
 
-A new Flutter project.
+A 2-screen Flutter To-Do List app built with Material 3 theming, `go_router` navigation, and `flutter_riverpod` state management.
 
-## Getting Started
+## Features
+- **Add** a new to-do item (title required, optional description)
+- **Mark done** / undone with checkbox and strike through animation/styling
+- **Delete with Undo** via a `SnackBar` action
+- **Edit** an existing to-do item from the details screen
 
-This project is a starting point for a Flutter application.
+## AI Usage & Justification
+AI (Gemini) was used as a coding and troubleshooting assistant to:
+1. Troubleshoot Windows Flutter SDK setup and `PATH` configuration issues.
+2. Scaffold the feature-first folder structure (`domain`, `providers`, `widgets`) and boilerplate for `go_router` and `flutter_riverpod`.
+3. Resolve Flutter 3.50 analyzer warnings (`material_ui` migration and `IndexedWidgetBuilder` signature).
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+All generated code was reviewed, tested locally on Chrome, and adjusted to meet the assignment requirements before submission.

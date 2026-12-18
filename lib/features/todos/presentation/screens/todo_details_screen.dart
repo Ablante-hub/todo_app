@@ -7,6 +7,70 @@ class TodoDetailsScreen extends ConsumerWidget {
 
   final String todoId;
 
+  Future<void> _openEditDialog(
+    BuildContext context,
+    WidgetRef ref, {
+    required String id,
+    required String currentTitle,
+    required String currentDescription,
+  }) async {
+    final titleController = TextEditingController(text: currentTitle);
+    final descriptionController =
+        TextEditingController(text: currentDescription);
+    final formKey = GlobalKey<FormState>();
+
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Edit To-Do'),
+        content: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                controller: titleController,
+                autofocus: true,
+                decoration: const InputDecoration(labelText: 'Title *'),
+                validator: (value) => (value == null || value.trim().isEmpty)
+                    ? 'Title is required'
+                    : null,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: descriptionController,
+                maxLines: 3,
+                decoration: const InputDecoration(labelText: 'Description'),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (formKey.currentState?.validate() ?? false) {
+                ref.read(todosProvider.notifier).editTodo(
+                      id: id,
+                      title: titleController.text,
+                      description: descriptionController.text,
+                    );
+                Navigator.of(context).pop();
+              }
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+
+    titleController.dispose();
+    descriptionController.dispose();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final todos = ref.watch(todosProvider);
@@ -21,7 +85,22 @@ class TodoDetailsScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('To-Do Details')),
+      appBar: AppBar(
+        title: const Text('To-Do Details'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.edit_outlined),
+            tooltip: 'Edit',
+            onPressed: () => _openEditDialog(
+              context,
+              ref,
+              id: item.id,
+              currentTitle: item.title,
+              currentDescription: item.description,
+            ),
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -40,6 +119,17 @@ class TodoDetailsScreen extends ConsumerWidget {
                   ? item.description
                   : 'No description provided.',
               style: textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 24),
+            FilledButton.tonal(
+              onPressed: () => _openEditDialog(
+                context,
+                ref,
+                id: item.id,
+                currentTitle: item.title,
+                currentDescription: item.description,
+              ),
+              child: const Text('Edit To-Do'),
             ),
           ],
         ),

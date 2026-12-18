@@ -46,6 +46,18 @@ class TodosNotifier extends Notifier<List<TodoItem>> {
           item,
     ];
   }
+
+  TodoItem? deleteTodo(String id) {
+    final index = state.indexWhere((item) => item.id == id);
+    if (index == -1) return null;
+    final removed = state[index];
+    state = [...state]..removeAt(index);
+    return removed;
+  }
+
+  void restoreTodo(TodoItem item) {
+    state = [item, ...state];
+  }
 }
 
 final todosProvider = NotifierProvider<TodosNotifier, List<TodoItem>>(
